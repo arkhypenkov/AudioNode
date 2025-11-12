@@ -9,12 +9,12 @@ public class NoiseTestHandler : INoiseTestHandler
     private IWaveIn? _inputSink;
 
     private readonly IDeviceProvider _deviceProvider;
-    
+
     public NoiseTestHandler(IDeviceProvider deviceProvider)
     {
         _deviceProvider = deviceProvider;
     }
-    
+
     public bool IsTesting { get; private set; }
 
     public void Start()
@@ -25,13 +25,13 @@ public class NoiseTestHandler : INoiseTestHandler
             _samples.Clear();
         }
         IsTesting = true;
-        
+
         _inputSink = _deviceProvider.GetInputDeviceSink();
         _inputSink.DataAvailable += InputSinkOnDataAvailable;
-        
+
         _inputSink.StartRecording();
     }
-    
+
     public bool Stop()
     {
         if (!IsTesting)
@@ -44,7 +44,7 @@ public class NoiseTestHandler : INoiseTestHandler
         IsTesting = false;
         return !isBroken;
     }
-    
+
     private bool DetectNoiseCancellationIssues()
     {
         var totalSamples = _samples.Count;
@@ -52,7 +52,7 @@ public class NoiseTestHandler : INoiseTestHandler
         var silentSamples = _samples.Count(x => x is < 10 and > -10);
         return silentSamples < totalSamples * 0.5;
     }
-    
+
     private void InputSinkOnDataAvailable(object? sender, WaveInEventArgs waveInEventArgs)
     {
         short bufferData = 0;
@@ -62,7 +62,7 @@ public class NoiseTestHandler : INoiseTestHandler
         }
         _samples.Add(bufferData);
     }
-    
+
     public void Dispose()
     {
         _inputSink?.StopRecording();

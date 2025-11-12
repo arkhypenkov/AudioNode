@@ -3,7 +3,7 @@ using NAudio.Wave;
 
 namespace AudioNode.Devices;
 
-public interface IDeviceProvider 
+public interface IDeviceProvider
 {
     public MMDevice GetInputDevice();
     public IWaveIn GetInputDeviceSink();

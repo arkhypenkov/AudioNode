@@ -5,12 +5,12 @@ namespace AudioNode.Audio;
 public class MuteHandler : IMuteHandler
 {
     private readonly IDeviceProvider _deviceProvider;
-    
+
     public MuteHandler(IDeviceProvider deviceProvider)
     {
         _deviceProvider = deviceProvider;
     }
-    
+
     public bool IsMuted => _deviceProvider.GetInputDevice().AudioEndpointVolume.Mute;
 
     public void Enable()

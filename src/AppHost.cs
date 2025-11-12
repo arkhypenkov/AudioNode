@@ -8,7 +8,7 @@ public class AppHost : IDisposable
     private const string UnmutedIcon = @"Assets\favicon-unmuted.ico";
     private const string NeutralIcon = @"Assets\favicon-neutral.ico";
     private const string MutedIcon = @"Assets\favicon-muted.ico";
-    
+
     private readonly ISettingsService _settings;
     private readonly IHotkeyObserver _hotkey;
     private readonly IAudioDispatcher _audio;
@@ -35,15 +35,15 @@ public class AppHost : IDisposable
         }
         Application.Run();
     }
-    
+
     private NotifyIcon BuildTrayIcon()
     {
         var builder = new TrayIconBuilder();
-        
+
         builder.SetIcon(_audio.IsMuted ? MutedIcon : UnmutedIcon);
         builder.AddMouseClickHandler(OnMouseClick);
         builder.AddContextMenuItem("Mute/Unmute", NeutralIcon, ToggleMute);
-        builder.AddContextMenuItem("Toggle loopback" , () => _audio.ToggleLoopback());
+        builder.AddContextMenuItem("Toggle loopback", () => _audio.ToggleLoopback());
         builder.AddContextMenuItem("Start noise test", RunTestAndHandleResult);
         builder.AddContextSubMenu("Settings", menu =>
         {
@@ -58,13 +58,13 @@ public class AppHost : IDisposable
         builder.AddContextMenuItem("Exit app", Application.Exit);
         return builder.Build();
     }
-    
+
     private async void RunTestAndHandleResult()
     {
         try
         {
             var testPassed = await _audio.StartNoiseCancellationTestAsync();
-    
+
             if (!testPassed)
             {
                 MessageBox.Show("Microphone noise cancellation appears to be working incorrectly.",
@@ -82,7 +82,7 @@ public class AppHost : IDisposable
         _audio.ToggleMute();
         SwitchIcon(_audio.IsMuted);
     }
-    
+
     private void AddAutostartItem(ToolStripMenuItem menu, bool enabled)
     {
         var add = new ToolStripMenuItem("Add to autostart", null, (_, _) =>
@@ -94,7 +94,7 @@ public class AppHost : IDisposable
                 AddAutostartItem(menu, _settings.IsAutostartEnabled);
             });
         }, "autostart:add");
-        
+
         var remove = new ToolStripMenuItem("Remove from autostart", null, (_, _) =>
         {
             ExecuteSafely(() =>
@@ -123,13 +123,13 @@ public class AppHost : IDisposable
             }
         }
     }
-    
+
     private void SwitchIcon(bool isMuted)
     {
         var iconPath = isMuted ? MutedIcon : UnmutedIcon;
         _tray.Icon = new Icon(iconPath);
     }
-    
+
     private void OnMouseClick(object? sender, MouseEventArgs e)
     {
         if (e.Button != MouseButtons.Right)
@@ -137,7 +137,7 @@ public class AppHost : IDisposable
             ToggleMute();
         }
     }
-    
+
     public void Dispose()
     {
         _tray.Visible = false;

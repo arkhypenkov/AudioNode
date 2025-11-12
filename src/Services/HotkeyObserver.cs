@@ -6,12 +6,12 @@ public class HotkeyObserver : IHotkeyObserver
 {
     private readonly IKeyboardMouseEvents _inputEvents;
     private readonly AppOptions _options;
-    
+
     private Keys _modifiers = Keys.None;
     private Keys _key = Keys.None;
 
     public event Action? HotkeyPressed;
-    
+
     public HotkeyObserver(AppOptions options, IKeyboardMouseEvents inputEvents)
     {
         _inputEvents = inputEvents;

@@ -15,11 +15,11 @@ public class SettingsService : ISettingsService
         var value = registry?.GetValue("AudioNode", null);
         IsAutostartEnabled = value != null;
     }
-    
+
     public bool IsAutostartEnabled { get; private set; }
     public bool TestNoiseCancellationOnStart => _options.TestNoiseCancellationOnStart;
     public bool ShowVoiceConfigurationOption => !string.IsNullOrWhiteSpace(_options.PathToVoiceConfiguration);
-    
+
     public void OpenVoiceConfiguration()
     {
         if (!ShowVoiceConfigurationOption)
@@ -32,7 +32,7 @@ public class SettingsService : ISettingsService
             UseShellExecute = true
         });
     }
-    
+
     public void OpenSettingsFile()
     {
         var settingsFilePath = Path.Combine(Directory.GetCurrentDirectory(), "settings.ini");
@@ -42,7 +42,7 @@ public class SettingsService : ISettingsService
             UseShellExecute = true
         });
     }
-    
+
     public void AddAppToAutostart()
     {
         try

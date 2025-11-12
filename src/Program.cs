@@ -39,7 +39,7 @@ AppOptions LoadAppOptions()
     AppOptions result;
     try
     {
-        var configuration = new ConfigurationBuilder().AddIniFile("settings.ini").Build(); 
+        var configuration = new ConfigurationBuilder().AddIniFile("settings.ini").Build();
         var options = configuration.GetSection("Application").Get<AppOptions>();
         ArgumentNullException.ThrowIfNull(options);
         result = options;

@@ -1,6 +1,6 @@
 ﻿namespace AudioNode.Services;
 
-public class TrayIconBuilder 
+public class TrayIconBuilder
 {
     private NotifyIcon? _tray;
 

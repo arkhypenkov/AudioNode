@@ -26,13 +26,13 @@ public class AudioDispatcher : IAudioDispatcher
         }
 
         _noiseTest.Start();
-        
+
         await Task.Delay(5000);
-        
+
         var isWorking = _noiseTest.Stop();
-        return isWorking; 
+        return isWorking;
     }
-    
+
 
     public void ToggleLoopback()
     {

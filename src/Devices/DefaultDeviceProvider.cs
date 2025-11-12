@@ -9,12 +9,12 @@ public class DefaultDeviceProvider : IDeviceProvider
     {
         return new WaveOut();
     }
-    
+
     public MMDevice GetInputDevice()
     {
         return new MMDeviceEnumerator().GetDefaultAudioEndpoint(DataFlow.Capture, Role.Multimedia);
     }
-    
+
     public IWaveIn GetInputDeviceSink()
     {
         var device = GetInputDevice();
