@@ -26,6 +26,7 @@ public class AppHost : IDisposable
     public void Run()
     {
         _tray.Visible = true;
+        ExecuteSafely(() => _hotkey.Observe(), true);
         _hotkey.HotkeyPressed += ToggleMute;
 
         if (_settings.TestNoiseCancellationOnStart)
@@ -86,19 +87,41 @@ public class AppHost : IDisposable
     {
         var add = new ToolStripMenuItem("Add to autostart", null, (_, _) =>
         {
-            _settings.AddAppToAutostart();
-            menu.DropDownItems.RemoveByKey("autostart:add");
-            AddAutostartItem(menu, _settings.IsAutostartEnabled);
+            ExecuteSafely(() =>
+            {
+                _settings.AddAppToAutostart();
+                menu.DropDownItems.RemoveByKey("autostart:add");
+                AddAutostartItem(menu, _settings.IsAutostartEnabled);
+            });
         }, "autostart:add");
         
         var remove = new ToolStripMenuItem("Remove from autostart", null, (_, _) =>
         {
-            _settings.RemoveFromAutostart();
-            menu.DropDownItems.RemoveByKey("autostart:remove");
-            AddAutostartItem(menu, _settings.IsAutostartEnabled);
+            ExecuteSafely(() =>
+            {
+                _settings.RemoveFromAutostart();
+                menu.DropDownItems.RemoveByKey("autostart:remove");
+                AddAutostartItem(menu, _settings.IsAutostartEnabled);
+            });
         }, "autostart:remove");
 
         menu.DropDownItems.Add(enabled ? remove : add);
+    }
+
+    private void ExecuteSafely(Action action, bool propagate = false)
+    {
+        try
+        {
+            action();
+        }
+        catch (Exception e)
+        {
+            MessageBox.Show(e.Message, "AudioNode", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            if (propagate)
+            {
+                throw;
+            }
+        }
     }
     
     private void SwitchIcon(bool isMuted)

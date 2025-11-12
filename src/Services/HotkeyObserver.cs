@@ -15,14 +15,12 @@ public class HotkeyObserver : IHotkeyObserver
     public HotkeyObserver(AppOptions options, IKeyboardMouseEvents inputEvents)
     {
         _inputEvents = inputEvents;
-        _inputEvents.KeyDown += OnKeyDown;
-        ParseHotkeys(options.Hotkey);
         _options = options;
     }
-    
-    private void ParseHotkeys(string hotkey)
+
+    public void Observe()
     {
-        var parts = hotkey.Split('+', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        var parts = _options.Hotkey.Split('+', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
         if (parts.Length == 0)
         {
             return;
@@ -55,6 +53,7 @@ public class HotkeyObserver : IHotkeyObserver
                     break;
             }
         }
+        _inputEvents.KeyDown += OnKeyDown;
     }
 
     private void OnKeyDown(object? sender, KeyEventArgs e)
