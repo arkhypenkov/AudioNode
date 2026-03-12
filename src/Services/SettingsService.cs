@@ -4,6 +4,9 @@ using Microsoft.Win32;
 
 namespace AudioNode.Services;
 
+/// <summary>
+/// Manages application settings, Windows autostart registry entries, and provides access to configuration files.
+/// </summary>
 public class SettingsService : ISettingsService
 {
     private readonly AppOptions _options;

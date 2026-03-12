@@ -3,6 +3,9 @@ using NAudio.Wave;
 
 namespace AudioNode.Audio;
 
+/// <summary>
+/// Routes microphone input directly to speakers by capturing audio data and forwarding it to the output device in real-time.
+/// </summary>
 public class StartLoopbackHandler : ILoopbackHandler
 {
     private readonly IDeviceProvider _deviceProvider;

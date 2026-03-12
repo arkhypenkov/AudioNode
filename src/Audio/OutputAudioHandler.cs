@@ -2,10 +2,14 @@
 
 namespace AudioNode.Audio;
 
+/// <summary>
+/// Plays audio files.
+/// </summary>
 public class OutputAudioHandler : IOutputAudioHandler
 {
     public void PlayAudioFromFile(string filePath)
     {
+        // Plays audio on a separate background thread to avoid blocking the UI
         var audioThread = new Thread(() =>
         {
             using var audioFile = new AudioFileReader(filePath);

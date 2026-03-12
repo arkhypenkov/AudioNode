@@ -1,5 +1,8 @@
 ﻿namespace AudioNode.Audio;
 
+/// <summary>
+/// Coordinates audio operations by delegating to specialized handlers.
+/// </summary>
 public class AudioDispatcher : IAudioDispatcher
 {
     private readonly IOutputAudioHandler _outputAudio;

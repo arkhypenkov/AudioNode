@@ -2,6 +2,9 @@
 
 namespace AudioNode.Services;
 
+/// <summary>
+/// Monitors global keyboard events and triggers actions when a configured hotkey combination is pressed.
+/// </summary>
 public class HotkeyObserver : IHotkeyObserver
 {
     private readonly IKeyboardMouseEvents _inputEvents;
@@ -43,6 +46,7 @@ public class HotkeyObserver : IHotkeyObserver
                     {
                         throw new ArgumentException($"Unknown key: {part}");
                     }
+                    // Ensures only one non-modifier key is specified in the hotkey combination
                     if (_key != Keys.None)
                     {
                         throw new ArgumentException("Multiple hotkeys specified. " +

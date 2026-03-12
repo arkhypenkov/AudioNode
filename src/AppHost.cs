@@ -3,6 +3,9 @@ using AudioNode.Services;
 
 namespace AudioNode;
 
+/// <summary>
+/// Main application host that manages the system tray icon, coordinates audio operations, and handles user interactions.
+/// </summary>
 public class AppHost : IDisposable
 {
     private const string UnmutedIcon = @"Assets\favicon-unmuted.ico";
@@ -90,6 +93,7 @@ public class AppHost : IDisposable
             ExecuteSafely(() =>
             {
                 _settings.AddAppToAutostart();
+                // Dynamically rebuilds menu item after registry change
                 menu.DropDownItems.RemoveByKey("autostart:add");
                 AddAutostartItem(menu, _settings.IsAutostartEnabled);
             });
@@ -100,6 +104,7 @@ public class AppHost : IDisposable
             ExecuteSafely(() =>
             {
                 _settings.RemoveFromAutostart();
+                // Dynamically rebuilds menu item after registry change
                 menu.DropDownItems.RemoveByKey("autostart:remove");
                 AddAutostartItem(menu, _settings.IsAutostartEnabled);
             });
