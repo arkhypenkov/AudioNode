@@ -14,9 +14,7 @@ public class SettingsService : ISettingsService
     public SettingsService(AppOptions options)
     {
         _options = options;
-        var registry = Registry.CurrentUser.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Run", false);
-        var value = registry?.GetValue("AudioNode", null);
-        IsAutostartEnabled = value != null;
+        IsAutostartEnabled = GetAutostartValueFromRegistry();
     }
 
     public bool IsAutostartEnabled { get; private set; }
@@ -50,18 +48,18 @@ public class SettingsService : ISettingsService
     {
         try
         {
-            var registry = Registry.CurrentUser.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Run", true);
+            var registry = OpenAutostartRegistry(true);
             registry?.SetValue("AudioNode", Path.Combine(Directory.GetCurrentDirectory(), "AudioNode.exe"));
             IsAutostartEnabled = true;
         }
         catch (Exception e)
         {
+            IsAutostartEnabled = false;
             if (e is UnauthorizedAccessException or SecurityException)
             {
-                MessageBox.Show("An error occurred: The user does not have the permissions required to modify registry keys.",
-                    "AudioNode", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                IsAutostartEnabled = false;
+                throw new SecurityException("The user does not have the permissions required to modify registry keys.");
             }
+            throw;
         }
     }
 
@@ -69,18 +67,37 @@ public class SettingsService : ISettingsService
     {
         try
         {
-            var registry = Registry.CurrentUser.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Run", true);
+            var registry = OpenAutostartRegistry(true);
             registry?.DeleteValue("AudioNode", false);
             IsAutostartEnabled = false;
         }
         catch (Exception e)
         {
+            IsAutostartEnabled = true;
             if (e is UnauthorizedAccessException or SecurityException)
             {
-                MessageBox.Show("An error occurred: The user does not have the permissions required to modify registry keys.",
-                    "AudioNode", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                IsAutostartEnabled = true;
+                throw new SecurityException("The user does not have the permissions required to modify registry keys.");
             }
+            throw;
         }
+    }
+    
+    private bool GetAutostartValueFromRegistry()
+    {
+        try
+        {
+            var registry = OpenAutostartRegistry(false);
+            var value = registry?.GetValue("AudioNode", null);
+            return value != null;
+        }
+        catch
+        {
+            return false;
+        }
+    }
+    
+    private RegistryKey? OpenAutostartRegistry(bool writable)
+    {
+        return Registry.CurrentUser.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Run", writable);
     }
 }
